@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multimedia Mixtape — Diseño Multimedia II</title>
+<meta name="claude:search" content="Página interactiva de examen final con forma de porta-CDs de principios de los 2000, estética Y2K y guiños al K-pop. Cada CD es una sección: tres trabajos prácticos, herramientas, referentes y reflexión. Al pasar el mouse el disco sale del estuche y al hacer clic vuela a un reproductor que abre su librito con textos e imágenes de prueba editables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Silkscreen:wght@400;700&family=Cormorant+Garamond:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- Degradados y tramas compartidos por las portadas y los discos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-cromo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#cfd5e3"/><stop offset=".5" stop-color="#8b93ab"/><stop offset=".62" stop-color="#eef1f8"/><stop offset="1" stop-color="#aab2c6"/></linearGradient>
+    <linearGradient id="g-cromo-rosa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffc6e2"/><stop offset=".52" stop-color="#e0609f"/><stop offset=".65" stop-color="#ffe3f1"/><stop offset="1" stop-color="#ff9ccb"/></linearGradient>
+    <linearGradient id="g-holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd1ec"/><stop offset=".3" stop-color="#c9e6ff"/><stop offset=".55" stop-color="#d6ffe9"/><stop offset=".8" stop-color="#fff3c2"/><stop offset="1" stop-color="#e2cfff"/></linearGradient>
+    <linearGradient id="g-holo-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D7FF"/><stop offset=".35" stop-color="#FFD3EC"/><stop offset=".65" stop-color="#CDEBFF"/><stop offset="1" stop-color="#D9FFF0"/></linearGradient>
+    <linearGradient id="g-aqua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC3FF"/><stop offset="1" stop-color="#E4F4FF"/></linearGradient>
+    <linearGradient id="g-chicle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9FCD"/><stop offset="1" stop-color="#FFE0EF"/></linearGradient>
+    <linearGradient id="g-lila" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B79CFF"/><stop offset="1" stop-color="#EDE4FF"/></linearGradient>
+    <linearGradient id="g-menta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FE7C6"/><stop offset="1" stop-color="#E5FFF5"/></linearGradient>
+    <linearGradient id="g-plata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F6FA"/><stop offset=".45" stop-color="#C9CED9"/><stop offset=".5" stop-color="#E9ECF2"/><stop offset="1" stop-color="#A9B0C0"/></linearGradient>
+    <linearGradient id="g-barra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E8BFF"/><stop offset="1" stop-color="#B79CFF"/></linearGradient>
+    <radialGradient id="g-burbuja" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></radialGradient>
+    <linearGradient id="g-espejo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F7FA"/><stop offset=".35" stop-color="#CDD2DD"/><stop offset=".5" stop-color="#FAFBFD"/><stop offset=".7" stop-color="#C3C8D4"/><stop offset="1" stop-color="#EEF0F5"/></linearGradient>
+    <filter id="f-acuarela" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="f-suave" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <linearGradient id="g-arcoiris" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb3d9" stop-opacity="0"/><stop offset=".3" stop-color="#ffd6a0" stop-opacity=".7"/><stop offset=".5" stop-color="#b8f0c8" stop-opacity=".7"/><stop offset=".7" stop-color="#a8d4ff" stop-opacity=".7"/><stop offset="1" stop-color="#d4b8ff" stop-opacity="0"/></linearGradient>
+    <pattern id="p-grilla" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8,0H0V8" fill="none" stroke="#fff" stroke-width=".4"/></pattern>
+    <pattern id="p-puntos" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#fff"/></pattern>
+  </defs>
+</svg>
+
+<!-- Stickers flotantes de fondo (decorativos) -->
+<div class="stickers" hidden aria-hidden="true">
+  <svg class="stk s1" viewBox="-12 -12 24 24"><path d="M0,-12C1.4,-1.4 1.4,-1.4 12,0C1.4,1.4 1.4,1.4 0,12C-1.4,1.4 -1.4,1.4 -12,0C-1.4,-1.4 -1.4,-1.4 0,-12Z" fill="url(#g-cromo)" stroke="#fff"/></svg>
+  <svg class="stk s2" viewBox="-13 -6 26 20"><path d="M0,3C-6,-4 -12,2 0,11C12,2 6,-4 0,3Z" fill="#FF9FCD" stroke="#fff" stroke-width="1.2"/></svg>
+  <svg class="stk s3" viewBox="-12 -12 24 24"><path d="M0,-12C1.4,-1.4 1.4,-1.4 12,0C1.4,1.4 1.4,1.4 0,12C-1.4,1.4 -1.4,1.4 -12,0C-1.4,-1.4 -1.4,-1.4 0,-12Z" fill="url(#g-holo)" stroke="#fff"/></svg>
+  <svg class="stk s4" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFF1A8" stroke="#fff" stroke-width="2"/><circle cx="14" cy="16" r="2.2" fill="#2A2540"/><circle cx="26" cy="16" r="2.2" fill="#2A2540"/><path d="M12,24Q20,32 28,24" fill="none" stroke="#2A2540" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <svg class="stk s5" viewBox="-13 -6 26 20"><path d="M0,3C-6,-4 -12,2 0,11C12,2 6,-4 0,3Z" fill="url(#g-cromo)" stroke="#fff" stroke-width="1.2"/></svg>
+  <svg class="stk s6" viewBox="-12 -12 24 24"><path d="M0,-12C1.4,-1.4 1.4,-1.4 12,0C1.4,1.4 1.4,1.4 0,12C-1.4,1.4 -1.4,1.4 -12,0C-1.4,-1.4 -1.4,-1.4 0,-12Z" fill="#B79CFF" stroke="#fff"/></svg>
+</div>
+
+<!-- Barra superior -->
+<header class="topbar">
+  <span class="tb-logo">MULTIMEDIA MIXTAPE</span>
+  <div class="ticker" aria-hidden="true"><div class="ticker-in">
+    <span>DISEÑO MULTIMEDIA II ✦ EXAMEN FINAL ✦ 멀티미디어 믹스테이프 ✦ 6 DISCOS + BONUS ✦ EDICIÓN LIMITADA ✦ </span>
+    <span>DISEÑO MULTIMEDIA II ✦ EXAMEN FINAL ✦ 멀티미디어 믹스테이프 ✦ 6 DISCOS + BONUS ✦ EDICIÓN LIMITADA ✦ </span>
+  </div></div>
+  <button class="btn-sonido btn-editar" id="btnEditar" aria-pressed="false" hidden><span id="txtEditar">✎ Editar</span></button>
+  <button class="btn-sonido" id="btnSonido" aria-pressed="false">
+    <span class="led"></span><span id="txtSonido">Sonido: apagado</span>
+  </button>
+</header>
+
+<!-- PORTADA: el mixtape como afiche — CD gigante saliendo de su funda, con los 7 CDs girando sobre el disco -->
+<section class="hero hero2" aria-label="Portada">
+  <div class="deco" aria-hidden="true"><i class="dc-est" style="--x:7%;--y:24%;--t:22px;--d:1.9s"><svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z"/></svg></i><i class="dc-cor" style="--x:12%;--y:58%;--t:12px;--d:2.4s"><svg viewBox="0 0 20 18"><path d="M10 18 1.5 9.5A5 5 0 0 1 10 3a5 5 0 0 1 8.5 6.5Z"/></svg></i><i class="dc-ast" style="--x:90%;--y:20%;--t:26px;--d:0.0s"><svg viewBox="0 0 20 20"><path d="M10 0v20M0 10h20M3 3l14 14M17 3 3 17" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></i><i class="dc-est" style="--x:86%;--y:48%;--t:16px;--d:0.2s"><svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z"/></svg></i><i class="dc-cor" style="--x:80%;--y:12%;--t:10px;--d:2.0s"><svg viewBox="0 0 20 18"><path d="M10 18 1.5 9.5A5 5 0 0 1 10 3a5 5 0 0 1 8.5 6.5Z"/></svg></i><i class="dc-ast" style="--x:5%;--y:78%;--t:18px;--d:0.5s"><svg viewBox="0 0 20 20"><path d="M10 0v20M0 10h20M3 3l14 14M17 3 3 17" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></i><i class="dc-est" style="--x:94%;--y:74%;--t:20px;--d:2.8s"><svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z"/></svg></i><i class="dc-cor" style="--x:22%;--y:36%;--t:9px;--d:0.4s"><svg viewBox="0 0 20 18"><path d="M10 18 1.5 9.5A5 5 0 0 1 10 3a5 5 0 0 1 8.5 6.5Z"/></svg></i><i class="dc-est" style="--x:66%;--y:30%;--t:10px;--d:1.2s"><svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z"/></svg></i></div>
+  <header class="h2-cab">
+    <h1 class="titulo"><span>Multimedia</span><span>Mixtape</span></h1>
+    <p class="kicker" id="kicker">Diseño Multimedia II · Examen final</p>
+    <nav class="hero-menu" id="heroMenu" aria-label="Elegir CD"></nav>
+  </header>
+
+  <section class="flow" id="flow" aria-label="Porta-CDs">
+    <div class="flow-escena" id="estante" tabindex="0" aria-label="Los CDs: flechas para girar el disco, Enter para abrir el de arriba">
+      <div class="gran-cd" aria-hidden="true">
+        <svg class="gran-cd-txt" viewBox="0 0 200 200"><defs><path id="arcoTxt" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+          <text><textPath href="#arcoTxt">MULTIMEDIA MIXTAPE ✦ SIDE A ✦ 7 TRACKS ✦ DISEÑO MULTIMEDIA II ✦ VOL. 01 ✦ 멀티미디어 믹스테이프 ✦</textPath></text></svg>
+        <span class="gran-cd-hub"></span>
+      </div>
+    </div>
+    <button class="flow-flecha izq" id="flowPrev" aria-label="CD anterior">‹</button>
+    <button class="flow-flecha der" id="flowNext" aria-label="CD siguiente">›</button>
+  </section>
+
+  <div class="cinta" aria-hidden="true"><div class="cinta-in"><span>MULTIMEDIA MIXTAPE ✦ SIDE A ✦ 7 TRACKS ✦ DISEÑO MULTIMEDIA II ✦ 멀티미디어 믹스테이프 ✦ EXAMEN FINAL ✦ </span><span>MULTIMEDIA MIXTAPE ✦ SIDE A ✦ 7 TRACKS ✦ DISEÑO MULTIMEDIA II ✦ 멀티미디어 믹스테이프 ✦ EXAMEN FINAL ✦ </span></div></div>
+  <div class="manga">
+    <div class="manga-izq">
+      <p class="manga-k">NOW PLAYING</p>
+      <div class="flow-pie">
+        <span class="pie-mini" id="pieMini" aria-hidden="true"></span>
+        <div class="flow-label" id="flowLabel" aria-live="polite"></div>
+      </div>
+      <div class="pie-ondas" id="pieOndas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pie-ctrl"><button id="pieAnt" aria-label="CD anterior">⏮</button><button id="piePlay" aria-label="Sonido">▶</button><button id="pieSig" aria-label="CD siguiente">⏭</button>
+        <button class="flow-abrir" id="flowAbrir">Abrir este CD →</button></div>
+    </div>
+    <div class="manga-der">
+      <p class="manga-tira">TRACKLIST ✦ SIDE A</p>
+      <ol class="manga-lista" id="mangaLista"></ol>
+    </div>
+    <p class="manga-pie"><span>‹ › pasá los CDs · arrastrá · tocá una tapa</span></p>
+  </div>
+</section>
+
+<main class="layout" id="info" hidden>
+  <div class="intro">
+    <div class="intro-txt">
+      <p class="lead">Un porta-CDs con todo mi recorrido por la materia. Cada disco es una sección: pasalos con las flechas y tocá el del centro para escucharlo… bueno, para leerlo.</p>
+      <div class="recorrido"><span>RECORRIDO SUGERIDO</span><ol id="recorrido"></ol></div>
+    </div>
+    <div class="tracklist-box">
+      <div class="tl-head"><span>TRACKLIST</span><span id="enVista">CD 01 / 07</span></div>
+      <ol class="tracklist" id="tracklist"></ol>
+    </div>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="pie-in">
+    <span class="lado-b">LADO B</span>
+    <span id="pieDatos"></span>
+    <span class="pie-nota">Hecho con HTML, CSS y JavaScript · Sonidos sintetizados en el navegador</span>
+  </div>
+</footer>
+
+<div class="aviso-ed" id="avisoEd" hidden>✎ <b>Modo edición:</b> hacé clic en cualquier texto con borde punteado de la portada, o abrí un CD para editar su contenido. Se guarda en este navegador.</div>
+
+<!-- Vista del disco abierto (reproductor + booklet) -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-labelledby="bkTitulo" hidden>
+  <div class="visor-fondo" id="visorFondo"></div>
+  <div class="visor-caja">
+    <aside class="player">
+      <div class="caja" id="caja">
+        <div class="tapa" aria-hidden="true"><span class="traba"></span><span class="tapa-logo">Multimedia<br>Mixtape</span><span class="tapa-kr">멀티미디어 믹스테이프</span></div>
+        <div class="base">
+          <span class="tornillo" style="left:10px;top:10px"></span><span class="tornillo" style="right:10px;top:10px"></span><span class="tornillo" style="left:10px;bottom:10px"></span><span class="tornillo" style="right:10px;bottom:10px"></span>
+          <div class="plato"><div class="player-disco" id="playerDisco"></div></div>
+          <svg class="brazo" viewBox="0 0 90 170" aria-hidden="true">
+            <path d="M70,16 L70,112 Q70,130 52,140" fill="none" stroke="#C9C2CF" stroke-width="7" stroke-linecap="round"/>
+            <path d="M70,16 L70,112 Q70,130 52,140" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <rect x="38" y="134" width="20" height="13" rx="3" fill="#fff" stroke="#BDB5C4" transform="rotate(35 48 140)"/>
+            <circle cx="70" cy="16" r="13" fill="#fff" stroke="#D6CFDB" stroke-width="2"/><circle cx="70" cy="16" r="5" fill="#E9E3EC"/>
+          </svg>
+          <div class="perillas" aria-hidden="true"><span class="perilla"></span><span class="perilla"></span><span class="luz"></span></div>
+          <div class="botonera">
+            <button class="pbtn" id="btnPrev" aria-label="CD anterior">⏮</button>
+            <button class="pbtn" id="btnPausa" aria-label="Pausar el disco">⏸</button>
+            <button class="pbtn" id="btnNext" aria-label="CD siguiente">⏭</button>
+            <button class="pbtn pbtn-eject" id="btnCerrar" aria-label="Expulsar y volver al porta-CDs">⏏</button>
+          </div>
+          <div class="led" aria-hidden="true"><span id="ledNum">01</span></div>
+        </div>
+      </div>
+      <div class="lcd" aria-live="polite">
+        <div class="lcd-fila"><span id="lcdTrack">TRACK 01/06</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="lcd-nombre"><span id="lcdNombre">Trabajo práctico 1</span></div>
+      </div>
+      <div class="cancion">
+        <label class="btn-cancion" for="archivoCancion">♪ Elegir canción para este CD</label>
+        <input type="file" id="archivoCancion" accept="audio/*" hidden>
+        <button class="btn-quitar" id="btnQuitarCancion" hidden>Quitar canción</button>
+        <label class="cancion-tit" id="cancionTitBox" hidden><span>NOMBRE QUE SE MUESTRA</span><span class="campo" id="cancionTit" data-campo="audioTitulo"></span></label>
+        <p class="cancion-nota" id="cancionNota">Se guarda solo en este navegador.</p>
+      </div>
+      <ol class="mini" id="mini" aria-label="Ir a otro CD" hidden></ol>
+    </aside>
+    <article class="booklet" id="booklet" tabindex="-1"></article>
+  </div>
+</div>
+
+<script src="js/contenido.js"></script>
+<script src="js/portadas.js"></script>
+<script src="js/discos.js"></script>
+<script src="js/sonidos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
